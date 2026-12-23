@@ -1,0 +1,238 @@
+{
+  "author": "Sidechair",
+  "cloudEndpoint": "https://sidechair.trading/edu-api/mcp",
+  "description": "Read-only MCP server for Sidechair: price bars, SPY options levels, strategy rules and trading lessons.",
+  "homepage": "https://sidechair.trading/mcp?ref=lobehub",
+  "identifier": "xozxro-sidechair-mcp",
+  "name": "sidechair",
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "whoami",
+      "description": "Your plan and calls left today.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "search_symbols",
+      "description": "Find a symbol by name or ticker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Part of a name or ticker."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_bars",
+      "description": "Recent price bars for a symbol and timeframe (live on Pro, delayed on Free).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Ticker, for example SPY or BTC."
+          },
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "1s",
+              "5s",
+              "15s",
+              "30s",
+              "1m",
+              "5m",
+              "15m",
+              "1h",
+              "4h",
+              "1D",
+              "1W"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Newest bars to return. Default 200."
+          }
+        },
+        "required": [
+          "symbol",
+          "timeframe"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_watchlist",
+      "description": "Your watchlist; live last price and change on Pro.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "list_courses",
+      "description": "The lessons you can open and which you have finished.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_lesson",
+      "description": "The text of one lesson.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "course": {
+            "type": "string",
+            "description": "A course id from list_courses."
+          },
+          "slug": {
+            "type": "string",
+            "description": "A lesson slug from list_courses."
+          }
+        },
+        "required": [
+          "course",
+          "slug"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "glossary",
+      "description": "Plain-English definitions of trading terms. Omit query for the whole glossary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "A term or a phrase, for example VWAP or stop loss."
+          }
+        },
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "explain",
+      "description": "What Sidechair teaches about a topic: definitions, the lessons that cover it and the written explainer. Education only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "A term or short question, for example what is a wick."
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "list_strategies",
+      "description": "The strategy library: worked examples with their rules and backtest results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_strategy",
+      "description": "One strategy from the library: the lesson, the rules and the backtest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "A slug from list_strategies."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_levels",
+      "description": "Daily options levels for an optionable ticker or index such as SPY, QQQ or SPX (Pro).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "SPY, QQQ, SPX or another optionable ticker."
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "One session, YYYY-MM-DD. Omit for the latest sessions."
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "get_book",
+      "description": "Live depth for a symbol: resting bids and asks by price, best first (Pro).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Ticker, for example BTC, ETH or SPY."
+          },
+          "levels": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Price levels a side. Default 20."
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": true
+      }
+    }
+  ],
+  "version": "dev"
+}
