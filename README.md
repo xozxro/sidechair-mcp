@@ -3,7 +3,7 @@
 Ask Claude, Cursor or ChatGPT about the market. Answers come from your Sidechair account.
 It's read-only, so it can't trade. Education only, not advice.
 
-Server: `https://sidechair.trading/edu-api/mcp` (Streamable HTTP) Â· [Setup page](https://sidechair.trading/mcp?ref=mcp-github)
+Server: `https://sidechair.trading/edu-api/mcp` (Streamable HTTP) · [Setup page](https://sidechair.trading/mcp?ref=mcp-github)
 
 ## Three jobs it does
 
@@ -11,7 +11,7 @@ Server: `https://sidechair.trading/edu-api/mcp` (Streamable HTTP) Â· [Setup pa
 At the Dec 22, 2026 open: call wall 733, put wall 730, flip 726.2, expected move 3.43.
 
 **"Give me the rules for an ES opening range trade."** `get_strategy` returns the lesson, rules and backtest.
-ES 8 AM Opening Range: trade a close beyond the 8:00â€“8:15 range, stop at its midpoint.
+ES 8 AM Opening Range: trade a close beyond the 8:00–8:15 range, stop at its midpoint.
 
 **"Show SPY's last five-minute bars."** `get_bars` returns open, high, low, close and volume.
 Live on Pro. Delayed 15 minutes on Free.
@@ -56,4 +56,4 @@ claude mcp add --transport http --scope user sidechair "https://sidechair.tradin
 | `get_levels` | Daily options levels (Pro) |
 | `get_book` | Resting bids and asks by price (Pro) |
 
-[Privacy](https://sidechair.trading/privacy) Â· [Terms](https://sidechair.trading/terms)
+[Privacy](https://sidechair.trading/privacy) · [Terms](https://sidechair.trading/terms)
