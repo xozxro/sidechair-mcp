@@ -1,5 +1,7 @@
 # Sidechair MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-xozxro-sidechair-mcp-f3f20594/badge.svg)](https://www.tensorblock.co/mcp/servers/github-xozxro-sidechair-mcp-f3f20594)
+
 Ask Claude, Cursor or ChatGPT about the market. Answers come from your Sidechair account.
 It's read-only, so it can't trade. Education only, not advice.
 
